@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常嘉乐 | 个人学术主页</title>
+    <style>
+        /* ============================================================
+           0. 全局重置 & 基础样式
+           ============================================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --text-primary: #2c2c2c;
+            --text-secondary: #555555;
+            --text-muted: #888888;
+            --bg-body: #ffffff;
+            --bg-section: #f9f9fa;
+            --accent: #2b5797;
+            --accent-light: #e8edf4;
+            --border-color: #e0e0e0;
+            --nav-height: 56px;
+            --content-max-width: 920px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+                sans-serif;
+            color: var(--text-primary);
+            background: var(--bg-body);
+            line-height: 1.75;
+            padding-top: var(--nav-height);
+        }
+
+        ::selection { background: var(--accent); color: #fff; }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #1a3d6e;
+            text-decoration: underline;
+        }
+
+        img { max-width: 100%; height: auto; }
+
+        /* ============================================================
+           1. 工具类
+           ============================================================ */
+        .container {
+            max-width: var(--content-max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section { padding: 64px 0; }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 36px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 4px;
+            color: #fff;
+            margin-right: 6px;
+        }
+        .tag-ccf-a   { background: #b33; }
+        .tag-sci-1   { background: #1a7a3a; }
+        .tag-under   { background: #c77d1f; }
+        .tag-rebut   { background: #8e44ad; }
+
+        /* ============================================================
+           2. 顶部导航栏
+           ============================================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .nav-brand {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .nav-brand:hover { text-decoration: none; color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom-color: var(--accent);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        /* ============================================================
+           3. Hero 首页
+           ============================================================ */
+        .hero { padding: 80px 0 56px; background: var(--bg-body); }
+
+        .hero .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 48px;
+        }
+
+        .hero-avatar-placeholder {
+            flex-shrink: 0;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--bg-section);
+            border: 3px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .hero-info h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .hero-info .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .hero-info .affiliation {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .hero-info .field {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .hero-contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        .hero-contact-row a { color: var(--text-secondary); }
+        .hero-contact-row a:hover { color: var(--accent); }
+
+        /* ============================================================
+           4. 研究方向
+           ============================================================ */
+        .research-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .research-list li {
+            background: var(--bg-section);
+            border-radius: 8px;
+            padding: 20px 24px;
+            border-left: 4px solid var(--accent);
+            transition: box-shadow 0.2s;
+        }
+        .research-list li:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+        .research-list li strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+        .research-list li p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           5. 论文成果
+           ============================================================ */
+        .publication-item {
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .publication-item:last-child { border-bottom: none; }
+
+        .pub-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .pub-authors {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+        .pub-authors .me { font-weight: 600; color: var(--text-primary); }
+        .pub-venue {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .pub-status {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ============================================================
+           6. 项目经历
+           ============================================================ */
+        .project-item {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .project-item:last-child { border-bottom: none; }
+
+        .project-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .project-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .project-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            line-height: 1.65;
+        }
+        .project-role {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .project-role strong { color: var(--text-secondary); }
+
+        /* 项目小标签 */
+        .project-mini {
+            margin-top: 16px;
+            padding: 14px 18px;
+            background: var(--bg-section);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .project-mini + .project-mini { margin-top: 8px; }
+
+        /* ============================================================
+           7. 个人简介
+           ============================================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .about-block h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .edu-item {
+            margin-bottom: 16px;
+        }
+        .edu-degree { font-weight: 600; font-size: 0.95rem; }
+        .edu-school { font-size: 0.9rem; color: var(--text-secondary); }
+        .edu-date   { font-size: 0.85rem; color: var(--text-muted); }
+        .edu-detail { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+        .edu-courses {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            line-height: 1.5;
+        }
+
+        .award-list {
+            list-style: none;
+        }
+        .award-list li {
+            font-size: 0.9rem;
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+        .award-list li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* ============================================================
+           8. 联系方式
+           ============================================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 600px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-section);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+        .contact-item:hover { background: var(--accent-light); }
+
+        .contact-icon { width: 20px; text-align: center; font-size: 1.1rem; }
+
+        /* ============================================================
+           9. 文章 / 博客功能
+           ============================================================ */
+        .blog-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover { background: #1a3d6e; }
+        .btn-secondary {
+            background: var(--bg-section);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover { background: var(--border-color); }
+        .btn-danger {
+            background: #c0392b;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+        }
+        .btn-danger:hover { background: #962d22; }
+
+        /* 文章编辑器弹窗 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+
+        .modal {
+            background: #fff;
+            border-radius: 10px;
+            padding: 32px;
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+        .modal h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .form-group textarea { min-height: 200px; }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* 文章列表 */
+        .article-list { min-height: 100px; }
+
+        .article-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 48px 0;
+            font-size: 0.95rem;
+        }
+
+        .article-card {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .article-card:last-child { border-bottom: none; }
+
+        .article-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .article-card-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .article-card-title:hover { color: var(--accent); }
+        .article-card-date {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .article-card-preview {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            line-height: 1.6;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+        .article-card-actions { margin-top: 8px; }
+
+        /* 文章全文展开 */
+        .article-full {
+            display: none;
+            margin-top: 12px;
+            padding: 16px 20px;
+            background: var(--bg-section);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+        }
+        .article-full.open { display: block; }
+
+        /* ============================================================
+           10. 页脚
+           ============================================================ */
+        .footer {
+            padding: 32px 0;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            margin-top: 16px;
+        }
+
+        /* ============================================================
+           11. 响应式设计
+           ============================================================ */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: rgba(255,255,255,0.98);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 16px;
+                border-bottom: 1px solid var(--border-color);
+                transform: translateY(-120%);
+                transition: transform 0.35s ease;
+                backdrop-filter: blur(8px);
+            }
+            .nav-links.open { transform: translateY(0); }
+            .nav-toggle { display: flex; }
+
+            .hero .container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .hero-contact-row { justify-content: center; }
+
+            .research-list { grid-template-columns: 1fr; }
+            .about-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+
+            .blog-toolbar { flex-direction: column; align-items: stretch; }
+            .modal { padding: 24px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .section { padding: 40px 0; }
+            .hero { padding: 48px 0 32px; }
+            .hero-info h1 { font-size: 1.5rem; }
+            .hero-avatar-placeholder {
+                width: 110px;
+                height: 110px;
+                font-size: 2.2rem;
+            }
+            .container { padding: 0 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    顶部导航栏
+    ============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="nav-brand">常嘉乐</a>
+            <button class="nav-toggle" id="navToggle" aria-label="切换导航菜单">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#research">研究方向</a></li>
+                <li><a href="#publications">论文成果</a></li>
+                <li><a href="#projects">项目经历</a></li>
+                <li><a href="#about">个人简介</a></li>
+                <li><a href="#blog">文章</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    首页 / Hero
+    ============================================================ -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-avatar-placeholder">常</div>
+
+            <div class="hero-info">
+                <h1>常嘉乐</h1>
+                <p class="subtitle">21岁 · 男 · 共青团员</p>
+                <p class="affiliation">南京农业大学（211 / 双一流）· 人工智能学院</p>
+                <p class="affiliation">数据科学与大数据技术 · 2023 级（大三）· 本科</p>
+                <p class="field">研究方向：Agent Memory · 高光谱图像分析 · 多目标跟踪 · LLM 对齐</p>
+                <div class="hero-contact-row">
+                    <span>📧 changjiale@stu.njau.edu.cn</span>
+                    <span>📞 18434539751</span>
+                    <span>📍 中国 · 南京</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    研究方向
+    ============================================================ -->
+    <section class="section" id="research">
+        <div class="container">
+            <h2 class="section-title">研究方向</h2>
+            <ul class="research-list">
+                <li>
+                    <strong>端侧智能体记忆（Agent Memory）</strong>
+                    <p>面向端侧大模型智能体的长效个性化记忆框架设计，探索仿生遗忘机制、情景记忆图谱构建与多模态信息压缩，在极低存储开销下实现长程因果推理。</p>
+                </li>
+                <li>
+                    <strong>高光谱图像分析（Hyperspectral Imaging）</strong>
+                    <p>针对高光谱数据的"维数灾难"与极端类别不平衡问题，研究基于生成对抗网络的特征提取与数据增强统一框架，实现病谱数据的精准分类与敏感波段选择。</p>
+                </li>
+                <li>
+                    <strong>多目标跟踪（Multi-Object Tracking）</strong>
+                    <p>研究惯性引导的多专家运动推理机制与身份一致性保持策略，在无 Re-ID 模块的条件下实现高动态场景中的鲁棒多目标跟踪。</p>
+                </li>
+                <li>
+                    <strong>大语言模型对齐与增强（LLM Alignment & RAG）</strong>
+                    <p>探索 GRPO 强化学习对齐、LoRA 高效微调以及检索增强生成（RAG）等技术路径，提升模型在复杂数学推理与专业领域问答中的表现。</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    论文成果
+    ============================================================ -->
+    <section class="section" id="publications" style="background:var(--bg-section);">
+        <div class="container">
+            <h2 class="section-title">论文成果</h2>
+
+            <!-- 论文 1：ScrapMem -->
+            <div class="publication-item">
+                <div class="pub-title">
+                    ScrapMem: A Bio-inspired Framework for On-device Personalized Agent Memory via Optical Forgetting
+                </div>
+                <div class="pub-authors">
+                    <span class="me">Jiale Chang</span>, ...
+                </div>
+                <div class="pub-venue">
+                    <span class="tag tag-ccf-a">CCF-A</span>
+                    KDD 2026 — rebuttal 阶段
+                </div>
+                <div class="pub-status">
+                    <strong>工作内容：</strong>提出基于"光学遗忘"的仿生个性化记忆框架，设计渐进式图像压缩机制与动态情景记忆图谱（EM-Graph），
+                    降低超 98% 存储开销的同时提升个性化推理性能。
+                </div>
+            </div>
+
+            <!-- 论文 2：SPECGAN -->
+            <div class="publication-item">
+                <div class="pub-title">
+                    SPECGAN: Extracting Sensitive Bands from Plant Disease Spectra Based on Generative Adversarial Network
+                </div>
+                <div class="pub-authors">
+                    <span class="me">Jiale Chang</span>, ...
+                </div>
+                <div class="pub-venue">
+                    <span class="tag tag-sci-1">SCI 一区</span>
+                    Spectrochimica Acta Part A — <strong>Accept</strong>
+                </div>
+                <div class="pub-status">
+                    <strong>工作内容：</strong>提出 GAN 特征提取与数据增强统一框架，设计多尺度卷积及时域特征金字塔融合模块，
+                    仅用前 8% 核心特征实现 96.22% 分类准确率，在 14.6:1 极端不平衡场景下提升 6%–13%。
+                </div>
+            </div>
+
+            <!-- 论文 3：MRTrack -->
+            <div class="publication-item">
+                <div class="pub-title">
+                    MRTrack: Multi-Expert Motion Reasoning for Identity-Consistent Multi-Object Tracking
+                </div>
+                <div class="pub-authors">
+                    ..., <span class="me">Jiale Chang</span> (第三作者), ...
+                </div>
+                <div class="pub-venue">
+                    <span class="tag tag-under">在投</span>
+                    预印本
+                </div>
+                <div class="pub-status">
+                    <strong>工作内容：</strong>参与设计多专家运动推理模块与身份锁死训练策略，在 DanceTrack 上取得 67.3 HOTA / 68.8 IDF1，
+                    无 Re-ID 模块下达到 SOTA 性能。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    项目经历
+    ============================================================ -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title">项目经历</h2>
+
+            <div class="project-item">
+                <div class="project-title">南京大学智科院 · 大规模智能与知识实验室 — 科研实习</div>
+                <div class="project-meta">2025.09 — 至今 | 第一作者 · Agent Memory 方向</div>
+                <div class="project-desc">
+                    针对端侧大模型智能体长效记忆面临的存储瓶颈与多模态聚合难题，提出 ScrapMem 仿生个性化记忆框架。
+                    设计渐进式图像压缩机制模拟人类视觉遗忘规律，结合端侧 OCR 与 DeepSeek-OCR / Qwen2.5 提取核心语义，
+                    构建可动态更新的情景记忆图谱（EM-Graph），实现高噪声数据的过滤与长程因果逻辑关联。
+                </div>
+                <div class="project-role"><strong>成果：</strong>KDD 2026 (CCF-A) rebuttal 阶段</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">南农计算农业与系统集成实验室 — 科研项目</div>
+                <div class="project-meta">2025.03 — 2026.03 | 第一作者 · 高光谱图像分析方向</div>
+                <div class="project-desc">
+                    针对高光谱图像分析中的"维数灾难"与极端长尾数据分布问题，提出 SPECGAN 统一框架。
+                    设计多尺度卷积与时域特征金字塔融合（TD-FPNF）模块，结合残差注意力机制（RAB），
+                    创新性引入基于判别器梯度显著性分析的波段选择策略，仅利用前 8% 核心特征即可实现 96.22% 分类准确率。
+                </div>
+                <div class="project-role"><strong>成果：</strong>Spectrochimica Acta Part A (SCI 一区) — Accept</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">MRTrack: 多专家运动推理的高一致性多目标跟踪系统</div>
+                <div class="project-meta">2025.08 — 至今 | 第三作者</div>
+                <div class="project-desc">
+                    参与设计惯性引导的多专家运动推理（MAE）模块，通过并行解码多尺度运动假设并辅以自适应门控融合，
+                    显著提升高动态场景下的跟踪稳定性。提出身份锁死（Identity Latching）训练策略，
+                    引入退火继承先验与边际正则项以增强时序关联一致性。
+                </div>
+                <div class="project-role"><strong>成果：</strong>DanceTrack 67.3 HOTA / 68.8 IDF1，无 Re-ID 下 SOTA，论文在投</div>
+            </div>
+
+            <h3 style="font-size:1rem; font-weight:600; margin-top:32px; margin-bottom:12px; color:var(--text-primary);">其他项目</h3>
+
+            <div class="project-mini">
+                <strong>FSAE 大学生方程式赛车三电系统研发：</strong>
+                参与设计"E12"动力电池箱设计、整车高低压走线布局，相比上一年高压系统减重 23%，
+                推动电动方程式三电机方案的实施。
+            </div>
+            <div class="project-mini">
+                <strong>GRPO 强化学习对齐：</strong>
+                使用 GRPO 算法与多维度规则奖励函数对 Qwen2.5-3B 进行强化学习对齐，
+                在 GSM8K 上测试集 Pass@1 准确率达 78.0%，显著提升复杂数学任务的推理深度。
+            </div>
+            <div class="project-mini">
+                <strong>LoRA 微调 + RAG 医疗问答系统：</strong>
+                使用 LoRA 对 Qwen2.5-3B 进行指令微调，结合 LangChain 与 FAISS 构建 RAG 检索增强系统，
+                实现资深医疗专家风格的问诊回答。
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    个人简介
+    ============================================================ -->
+    <section class="section" id="about" style="background:var(--bg-section);">
+        <div class="container">
+            <h2 class="section-title">个人简介</h2>
+            <div class="about-grid">
+                <!-- 教育经历 -->
+                <div class="about-block">
+                    <h3>🎓 教育经历</h3>
+                    <div class="edu-item">
+                        <div class="edu-degree">本科 · 数据科学与大数据技术</div>
+                        <div class="edu-school">南京农业大学（211 / 双一流）· 人工智能学院</div>
+                        <div class="edu-date">2023 级（大三）· 2023 — 2027</div>
+                        <div class="edu-detail">GPA: 3.87 / 4.5 &nbsp;|&nbsp; 加权平均分: 90.67 &nbsp;|&nbsp; 排名: 4 / 67 (前 5.9%)</div>
+                        <div class="edu-detail">英语: CET-6 (488)</div>
+                        <div class="edu-courses">
+                            <strong>主修课程：</strong>
+                            高等数学A 上 (96) &nbsp;·&nbsp; 高等数学A 下 (100) &nbsp;·&nbsp; 线性代数A (97) &nbsp;·&nbsp;
+                            概率论A (91) &nbsp;·&nbsp; 数据存储与管理 (95) &nbsp;·&nbsp; 算法设计与分析 (95)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 荣誉奖项 -->
+                <div class="about-block">
+                    <h3>🏆 荣誉奖项</h3>
+                    <ul class="award-list">
+                        <li>国家奖学金（1 / 67）</li>
+                        <li>校级一等奖学金</li>
+                        <li>第十七届大学生数学竞赛 江苏赛区 省级二等奖</li>
+                        <li>第十七届蓝桥杯大赛 A组 省级二等奖</li>
+                        <li>2025 大学生新文科实践创新大赛 国家级银奖</li>
+                        <li>2025 年度院优秀共青团员</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    文章 / 博客
+    ============================================================ -->
+    <section class="section" id="blog">
+        <div class="container">
+            <h2 class="section-title">文章 &amp; 思考</h2>
+
+            <div class="blog-toolbar">
+                <p style="font-size:0.9rem; color:var(--text-muted);">在这里记录你的想法、笔记或随笔 ✍️</p>
+                <button class="btn btn-primary" id="btnNewArticle">写新文章</button>
+            </div>
+
+            <!-- 文章列表容器 -->
+            <div class="article-list" id="articleList">
+                <div class="article-empty" id="articleEmpty">
+                    还没有文章，点击"写新文章"开始创作。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    文章编辑器弹窗
+    ============================================================ -->
+    <div class="modal-overlay" id="editorOverlay">
+        <div class="modal">
+            <h3 id="editorTitle">写新文章</h3>
+            <div class="form-group">
+                <label for="articleTitleInput">标题</label>
+                <input type="text" id="articleTitleInput" placeholder="输入文章标题..." maxlength="100">
+            </div>
+            <div class="form-group">
+                <label for="articleContentInput">内容</label>
+                <textarea id="articleContentInput" placeholder="在这里写你的想法…&#10;&#10;支持纯文本，保存后自动存储在浏览器本地。"></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-secondary" id="btnCancelArticle">取消</button>
+                <button class="btn btn-primary" id="btnSaveArticle">保存</button>
+            </div>
+            <input type="hidden" id="editIndex" value="-1">
+        </div>
+    </div>
+
+    <!-- ============================================================
+    联系方式
+    ============================================================ -->
+    <section class="section" id="contact" style="background:var(--bg-section);">
+        <div class="container">
+            <h2 class="section-title">联系方式</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <a href="mailto:changjiale@stu.njau.edu.cn">changjiale@stu.njau.edu.cn</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>18434539751</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🎓</span>
+                    <a href="#" target="_blank">Google Scholar</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🐙</span>
+                    <a href="#" target="_blank">GitHub</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📄</span>
+                    <a href="#">CV / 简历（PDF）</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">🔗</span>
+                    <a href="#" target="_blank">ORCID</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    页脚
+    ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 常嘉乐. All rights reserved. | 最后更新：2026 年 4 月</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    JavaScript
+    ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- 1. 移动端导航 ----------
+            var toggleBtn = document.getElementById('navToggle');
+            var navLinks  = document.getElementById('navLinks');
+
+            if (toggleBtn && navLinks) {
+                toggleBtn.addEventListener('click', function() {
+                    navLinks.classList.toggle('open');
+                });
+                navLinks.querySelectorAll('a').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        navLinks.classList.remove('open');
+                    });
+                });
+            }
+
+            // ---------- 2. 滚动高亮 ----------
+            var sections = document.querySelectorAll('section[id]');
+            var navAnchors = document.querySelectorAll('.nav-links a');
+
+            function highlightNav() {
+                var scrollY = window.scrollY + 120;
+                var currentId = '';
+                sections.forEach(function(section) {
+                    if (section.offsetTop <= scrollY) {
+                        currentId = section.getAttribute('id');
+                    }
+                });
+                navAnchors.forEach(function(anchor) {
+                    anchor.style.borderBottomColor = 'transparent';
+                    anchor.style.color = '';
+                    if (anchor.getAttribute('href') === '#' + currentId) {
+                        anchor.style.borderBottomColor = 'var(--accent)';
+                        anchor.style.color = 'var(--accent)';
+                    }
+                });
+            }
+
+            var ticking = false;
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(function() {
+                        highlightNav();
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+            window.addEventListener('load', highlightNav);
+
+            // ---------- 3. 文章系统 (localStorage) ----------
+            var STORAGE_KEY = 'jiale_blog_articles';
+
+            // DOM 引用
+            var articleList   = document.getElementById('articleList');
+            var articleEmpty  = document.getElementById('articleEmpty');
+            var btnNew        = document.getElementById('btnNewArticle');
+            var overlay       = document.getElementById('editorOverlay');
+            var editorTitle   = document.getElementById('editorTitle');
+            var titleInput    = document.getElementById('articleTitleInput');
+            var contentInput  = document.getElementById('articleContentInput');
+            var editIndex     = document.getElementById('editIndex');
+            var btnCancel     = document.getElementById('btnCancelArticle');
+            var btnSave       = document.getElementById('btnSaveArticle');
+
+            // 读取本地文章
+            function loadArticles() {
+                try {
+                    var data = localStorage.getItem(STORAGE_KEY);
+                    return data ? JSON.parse(data) : [];
+                } catch() { return []; }
+            }
+
+            // 保存到本地
+            function saveArticles(articles) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+            }
+
+            // 格式化日期
+            function formatDate(dateStr) {
+                var d = new Date(dateStr);
+                var y = d.getFullYear();
+                var m = String(d.getMonth() + 1).padStart(2, '0');
+                var day = String(d.getDate()).padStart(2, '0');
+                var h = String(d.getHours()).padStart(2, '0');
+                var min = String(d.getMinutes()).padStart(2, '0');
+                return y + '-' + m + '-' + day + ' ' + h + ':' + min;
+            }
+
+            // 截取预览（前 120 字符）
+            function getPreview(text) {
+                var plain = text.replace(/\s+/g, ' ');
+                return plain.length > 120 ? plain.slice(0, 120) + '…' : plain;
+            }
+
+            // 渲染文章列表
+            function renderArticles() {
+                var articles = loadArticles();
+
+                // 清除旧内容（保留 empty 占位）
+                var cards = articleList.querySelectorAll('.article-card');
+                cards.forEach(function(c) { c.remove(); });
+
+                if (articles.length === 0) {
+                    articleEmpty.style.display = 'block';
+                    return;
+                }
+                articleEmpty.style.display = 'none';
+
+                // 逆序（最新的在前）
+                for (var i = articles.length - 1; i >= 0; i--) {
+                    var art = articles[i];
+                    var card = document.createElement('div');
+                    card.className = 'article-card';
+                    card.dataset.index = i;
+
+                    card.innerHTML =
+                        '<div class="article-card-header">' +
+                            '<div>' +
+                                '<div class="article-card-title" data-expand="' + i + '">' +
+                                    escapeHtml(art.title || '无标题') +
+                                '</div>' +
+                                '<div class="article-card-date">' + formatDate(art.created) + '</div>' +
+                            '</div>' +
+                            '<button class="btn btn-danger" data-del="' + i + '">删除</button>' +
+                        '</div>' +
+                        '<div class="article-card-preview">' + escapeHtml(getPreview(art.content || '')) + '</div>' +
+                        '<div class="article-full" id="articleFull' + i + '">' +
+                            escapeHtml(art.content || '') +
+                        '</div>';
+
+                    articleList.appendChild(card);
+                }
+
+                // 绑定展开事件
+                articleList.querySelectorAll('[data-expand]').forEach(function(el) {
+                    el.addEventListener('click', function() {
+                        var idx = this.getAttribute('data-expand');
+                        var full = document.getElementById('articleFull' + idx);
+                        if (full) {
+                            full.classList.toggle('open');
+                        }
+                    });
+                });
+
+                // 绑定删除事件
+                articleList.querySelectorAll('[data-del]').forEach(function(el) {
+                    el.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        if (!confirm('确定删除这篇文章吗？')) return;
+                        var idx = parseInt(this.getAttribute('data-del'), 10);
+                        var all = loadArticles();
+                        var realIdx = all.length - 1 - idx; // 因为逆序渲染
+                        all.splice(realIdx, 1);
+                        saveArticles(all);
+                        renderArticles();
+                    });
+                });
+            }
+
+            // 简单的转义
+            function escapeHtml(text) {
+                var div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            // 打开编辑器
+            function openEditor(title, content, idx) {
+                titleInput.value = title || '';
+                contentInput.value = content || '';
+                editIndex.value = idx !== undefined ? idx : -1;
+                editorTitle.textContent = idx === -1 || idx === undefined ? '写新文章' : '编辑文章';
+                overlay.classList.add('open');
+                titleInput.focus();
+            }
+
+            // 关闭编辑器
+            function closeEditor() {
+                overlay.classList.remove('open');
+                titleInput.value = '';
+                contentInput.value = '';
+                editIndex.value = '-1';
+            }
+
+            // 保存文章
+            function handleSave() {
+                var title = titleInput.value.trim() || '无标题';
+                var content = contentInput.value.trim();
+                if (!content) {
+                    alert('内容不能为空');
+                    return;
+                }
+
+                var articles = loadArticles();
+                var idx = parseInt(editIndex.value, 10);
+
+                if (idx >= 0 && idx < articles.length) {
+                    // 编辑已有
+                    articles[idx].title = title;
+                    articles[idx].content = content;
+                } else {
+                    // 新增
+                    articles.push({
+                        title: title,
+                        content: content,
+                        created: new Date().toISOString()
+                    });
+                }
+
+                saveArticles(articles);
+                renderArticles();
+                closeEditor();
+            }
+
+            // 事件绑定
+            btnNew.addEventListener('click', function() {
+                openEditor('', '', -1);
+            });
+
+            btnCancel.addEventListener('click', closeEditor);
+
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) closeEditor();
+            });
+
+            btnSave.addEventListener('click', handleSave);
+
+            // Ctrl+Enter 快速保存
+            contentInput.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSave();
+                }
+            });
+
+            // 初始渲染
+            renderArticles();
+
+        })();
+    </script>
+
+</body>
+</html>
